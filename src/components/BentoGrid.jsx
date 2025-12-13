@@ -1,21 +1,32 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Card from './Card';
 import { FaGithub, FaLinkedin, FaLaptopCode, FaHashtag, FaFileDownload, FaReact, FaNodeJs, FaCss3Alt, FaJs, FaHtml5 } from 'react-icons/fa';
 import { SiNextdotjs, SiTailwindcss, SiRedux, SiMongodb } from 'react-icons/si';
 import { BsArrowRight } from 'react-icons/bs';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { articles } from '../constants/articles';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 const BentoGrid = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
+  const [latestArticle, setLatestArticle] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API_URL}/api/articles`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.length > 0) {
+          setLatestArticle(data[0]);
+        }
+      })
+      .catch(err => console.error('Failed to fetch articles:', err));
+  }, []);
 
   const handleNavigation = (id) => {
     navigate(`/${id}`);
   };
-
-  const latestArticle = articles[0];
 
   const servicesIcons = [
     { Icon: FaReact, color: 'text-blue-400' },
@@ -146,7 +157,7 @@ const BentoGrid = () => {
                     </span>
                 </div>
                 <h4 className={`text-lg font-bold ${textPrimary} mb-2 line-clamp-3 transition-colors ${theme === 'retro' ? 'group-hover:text-orange-600' : 'group-hover:text-indigo-400'}`}>
-                    {latestArticle.title}
+                    {latestArticle?.title || 'Loading...'}
                 </h4>
             </div>
 
