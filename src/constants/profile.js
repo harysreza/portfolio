@@ -108,5 +108,5 @@ export const skills = [
 export const socials = [
   { name: 'GitHub', url: 'https://github.com/harysreza' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/harizreza' },
-  { name: 'Instagram', url: 'https://instagram.com/harizmohamadreza' },
+  { name: 'Instagram', url: 'https://instagram.com/harysreza' },
 ];
