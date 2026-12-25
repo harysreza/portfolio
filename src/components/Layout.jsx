@@ -1,32 +1,49 @@
-import React from 'react';
-import { useTheme } from '../context/ThemeContext';
-import { FaSun, FaMoon } from 'react-icons/fa';
+import { useEffect } from 'react';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
+
+const NAV = [
+  { label: 'Work', to: '/#projects' },
+  { label: 'About', to: '/#about' },
+  { label: 'Contact', to: '/#contact' },
+];
+
+const useScrollToLocation = () => {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else if (navigationType !== 'POP') {
+      window.scrollTo(0, 0);
+    }
+  }, [location, navigationType]);
+};
 
 const Layout = ({ children }) => {
-  const { theme, toggleTheme } = useTheme();
+  useScrollToLocation();
 
   return (
-    <div className={`min-h-screen font-inter p-4 md:p-8 lg:p-12 flex justify-center transition-colors duration-300 ${theme === 'retro' ? 'bg-[#f3f0e6]' : 'bg-[#0f172a]'}`}>
-      <div className="w-full max-w-7xl relative">
-        
-        {/* Theme Toggle Global */}
-        <button 
-            onClick={toggleTheme}
-            className={`absolute top-0 right-0 z-50 p-3 rounded-full transition-all ${theme === 'retro' ? 'retro-btn' : 'bg-gray-800 text-yellow-400 hover:bg-gray-700 border border-gray-700 shadow-lg'}`}
-            aria-label="Toggle Theme"
-        >
-            {theme === 'retro' ? <FaMoon size={20} /> : <FaSun size={20} />}
-        </button>
-
-        <main className="mt-16">
-            {children}
-        </main>
-
-        <footer className={`mt-20 text-center text-sm py-8 border-t ${theme === 'retro' ? 'border-black text-gray-800' : 'border-gray-800 text-gray-500'}`}>
-            <p>&copy; {new Date().getFullYear()} Hariz Mohamad Reza. All rights reserved.</p>
-        </footer>
-      </div>
-    </div>
+    <>
+      <a href="#main" className="solid-link fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
+      <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between bg-page px-5 md:px-10">
+        <Link to="/" className="inline-flex min-h-11 items-center whitespace-nowrap font-display text-[min(1.5rem,6.4vw)] font-extrabold uppercase">Hariz Reza</Link>
+        <nav aria-label="Main" className="-mr-1.5 flex items-center sm:gap-4">
+          {NAV.map((item) => (
+            <Link
+              key={item.to} to={item.to}
+              className="inline-flex min-h-11 items-center px-1.5 decoration-accent decoration-2 underline-offset-4 hover:underline"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+      <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+      <footer className="px-5 py-6 text-center text-muted">
+        <p>&copy; {new Date().getFullYear()} Hariz Mohamad Reza</p>
+      </footer>
+    </>
   );
 };
 

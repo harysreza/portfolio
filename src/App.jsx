@@ -1,26 +1,22 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import ProjectDetail from './pages/ProjectDetail';
-
-import { ThemeProvider } from './context/ThemeContext';
-
-import BlogDetail from './pages/BlogDetail';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/:id" element={<ProjectDetail />} />
-            <Route path="/blog/:id" element={<BlogDetail />} />
-          </Routes>
-        </Layout>
-      </Router>
-    </ThemeProvider>
+    <Router>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Navigate to="/#projects" replace />} />
+          <Route path="/profile" element={<Navigate to="/#about" replace />} />
+          <Route path="/skills" element={<Navigate to="/#skills" replace />} />
+          <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Layout>
+    </Router>
   );
 }
 

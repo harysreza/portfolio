@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>HR</title>
+  <rect width="256" height="256" rx="48" fill="#0b1120"/>
+  <circle cx="176" cy="96" r="49" fill="#ff9e6d"/>
+  <path fill="#eef1f8" d="M32 48H80V112H112V48H160V144H188L224.95 208H177L160 178.55V208H112V144H80V208H32Z"/>
+</svg>
