@@ -6,8 +6,7 @@
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Routing**: [React Router DOM](https://reactrouter.com/)
-- **Icons**: [React Icons](https://react-icons.github.io/react-icons/)
-- **Typography**: Google Fonts (Space Grotesk, Inter)
+- **Typography**: Google Fonts (Big Shoulders, Plus Jakarta Sans)
 
 ## 🚀 Getting Started
 
